@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BenchWatch</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header class="site-header">
+    <span class="site-brand">BenchWatch</span>
+  </header>
+
+  <!-- Floating liquid glass navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-indicator" id="navIndicator"></div>
+    <button class="nav-item active" data-section="performers">Top Performers</button>
+    <button class="nav-item" data-section="schedule">Today's Schedule</button>
+    <button class="nav-item" data-section="standings">League Standings</button>
+  </nav>
+
+  <main class="content">
+
+    <!-- Top Performers -->
+    <section id="performers" class="section active">
+      <h2 class="section-title">Top Performers</h2>
+      <div class="cards-grid">
+
+        <div class="glass-card performer-card">
+          <div class="rank">1</div>
+          <div class="player-avatar" style="--av-a:#3b6ff5;--av-b:#7b3fe4">MH</div>
+          <div class="player-info">
+            <div class="player-name-row">
+              <span class="player-name">Marcus Holloway</span>
+              <div class="last-match">
+                <span class="team-badge rc">RC</span>
+                <span class="match-score">3–1</span>
+                <span class="team-badge nu">NU</span>
+              </div>
+            </div>
+            <span class="player-team">River City FC <span class="team-record">(14-2-3)</span></span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">28</span>
+            <span class="stat-label">PTS</span>
+          </div>
+        </div>
+
+        <div class="glass-card performer-card">
+          <div class="rank">2</div>
+          <div class="player-avatar" style="--av-a:#f857a6;--av-b:#e03a5a">EV</div>
+          <div class="player-info">
+            <div class="player-name-row">
+              <span class="player-name">Elena Vasquez</span>
+              <div class="last-match">
+                <span class="team-badge nu">NU</span>
+                <span class="match-score">2–0</span>
+                <span class="team-badge er">ER</span>
+              </div>
+            </div>
+            <span class="player-team">North End United <span class="team-record">(12-4-3)</span></span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">24</span>
+            <span class="stat-label">PTS</span>
+          </div>
+        </div>
+
+        <div class="glass-card performer-card">
+          <div class="rank">3</div>
+          <div class="player-avatar" style="--av-a:#f5a623;--av-b:#e05c00">JB</div>
+          <div class="player-info">
+            <div class="player-name-row">
+              <span class="player-name">Jaylen Brooks</span>
+              <div class="last-match">
+                <span class="team-badge ls">LS</span>
+                <span class="match-score">1–2</span>
+                <span class="team-badge er">ER</span>
+              </div>
+            </div>
+            <span class="player-team">Eastside Royals <span class="team-record">(10-5-4)</span></span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">21</span>
+            <span class="stat-label">PTS</span>
+          </div>
+        </div>
+
+        <div class="glass-card performer-card">
+          <div class="rank">4</div>
+          <div class="player-avatar" style="--av-a:#00c6ae;--av-b:#0072a0">SR</div>
+          <div class="player-info">
+            <div class="player-name-row">
+              <span class="player-name">Sofia Reinholt</span>
+              <div class="last-match">
+                <span class="team-badge ls">LS</span>
+                <span class="match-score">3–2</span>
+                <span class="team-badge wr">WR</span>
+              </div>
+            </div>
+            <span class="player-team">Lakeside Storm <span class="team-record">(9-6-4)</span></span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">19</span>
+            <span class="stat-label">PTS</span>
+          </div>
+        </div>
+
+        <div class="glass-card performer-card">
+          <div class="rank">5</div>
+          <div class="player-avatar" style="--av-a:#9b59b6;--av-b:#5b2d8e">DO</div>
+          <div class="player-info">
+            <div class="player-name-row">
+              <span class="player-name">Devon Okafor</span>
+              <div class="last-match">
+                <span class="team-badge wr">WR</span>
+                <span class="match-score">1–1</span>
+                <span class="team-badge hh">HH</span>
+              </div>
+            </div>
+            <span class="player-team">West Ridge FC <span class="team-record">(8-7-4)</span></span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">17</span>
+            <span class="stat-label">PTS</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Today's Schedule -->
+    <section id="schedule" class="section">
+      <h2 class="section-title">Today's Schedule</h2>
+      <div class="cards-grid">
+        <div class="glass-card match-card">
+          <div class="match-time">12:00 PM</div>
+          <div class="match-teams">
+            <span class="team home">River City FC</span>
+            <span class="vs">vs</span>
+            <span class="team away">North End United</span>
+          </div>
+          <div class="match-badge live">Live</div>
+        </div>
+        <div class="glass-card match-card">
+          <div class="match-time">2:30 PM</div>
+          <div class="match-teams">
+            <span class="team home">Eastside Royals</span>
+            <span class="vs">vs</span>
+            <span class="team away">Lakeside Storm</span>
+          </div>
+          <div class="match-badge upcoming">Upcoming</div>
+        </div>
+        <div class="glass-card match-card">
+          <div class="match-time">5:00 PM</div>
+          <div class="match-teams">
+            <span class="team home">West Ridge FC</span>
+            <span class="vs">vs</span>
+            <span class="team away">Harbor Hawks</span>
+          </div>
+          <div class="match-badge upcoming">Upcoming</div>
+        </div>
+        <div class="glass-card match-card">
+          <div class="match-time">7:45 PM</div>
+          <div class="match-teams">
+            <span class="team home">Southgate Wanderers</span>
+            <span class="vs">vs</span>
+            <span class="team away">Iron Valley SC</span>
+          </div>
+          <div class="match-badge upcoming">Upcoming</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- League Standings -->
+    <section id="standings" class="section">
+      <h2 class="section-title">League Standings</h2>
+      <div class="glass-card standings-card">
+        <table class="standings-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Team</th>
+              <th>W</th>
+              <th>L</th>
+              <th>D</th>
+              <th>Pts</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="top-three">
+              <td>1</td>
+              <td>River City FC</td>
+              <td>14</td>
+              <td>2</td>
+              <td>3</td>
+              <td>45</td>
+            </tr>
+            <tr class="top-three">
+              <td>2</td>
+              <td>North End United</td>
+              <td>12</td>
+              <td>4</td>
+              <td>3</td>
+              <td>39</td>
+            </tr>
+            <tr class="top-three">
+              <td>3</td>
+              <td>Eastside Royals</td>
+              <td>10</td>
+              <td>5</td>
+              <td>4</td>
+              <td>34</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Lakeside Storm</td>
+              <td>9</td>
+              <td>6</td>
+              <td>4</td>
+              <td>31</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>West Ridge FC</td>
+              <td>8</td>
+              <td>7</td>
+              <td>4</td>
+              <td>28</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Harbor Hawks</td>
+              <td>7</td>
+              <td>8</td>
+              <td>4</td>
+              <td>25</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Southgate Wanderers</td>
+              <td>5</td>
+              <td>10</td>
+              <td>4</td>
+              <td>19</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Iron Valley SC</td>
+              <td>3</td>
+              <td>14</td>
+              <td>2</td>
+              <td>11</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

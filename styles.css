@@ -1,0 +1,529 @@
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.18);
+  --glass-border: rgba(255, 255, 255, 0.35);
+  --glass-shadow: rgba(0, 0, 0, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.55);
+  --blur: 24px;
+  --text-primary: rgba(255, 255, 255, 0.95);
+  --text-secondary: rgba(255, 255, 255, 0.55);
+  --accent: rgba(120, 180, 255, 0.9);
+  --live-color: rgba(255, 80, 80, 0.9);
+  --gold: rgba(255, 210, 80, 0.95);
+  --radius-lg: 22px;
+  --radius-sm: 14px;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  background: #0d0d1a;
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Background orbs ──────────────────────────────────────── */
+.bg-orbs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  animation: float 18s ease-in-out infinite;
+}
+
+.orb-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #3b6ff5, #7b3fe4);
+  top: -180px;
+  left: -120px;
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #00c6ff, #0072ff);
+  bottom: -100px;
+  right: -100px;
+  animation-delay: -6s;
+}
+
+.orb-3 {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, #f857a6, #ff5858);
+  top: 40%;
+  left: 55%;
+  animation-delay: -12s;
+}
+
+@keyframes float {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(30px, -40px) scale(1.05); }
+  66%  { transform: translate(-20px, 30px) scale(0.97); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+/* ── Site header (brand only) ─────────────────────────────── */
+.site-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 24px 0;
+}
+
+.site-brand {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #fff 30%, rgba(160, 210, 255, 0.85));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Main content ─────────────────────────────────────────── */
+.content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+
+/* ── Sections ─────────────────────────────────────────────── */
+.section {
+  display: none;
+  animation: fadeUp 0.35s ease forwards;
+}
+
+.section.active {
+  display: block;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 28px;
+  background: linear-gradient(135deg, #fff 40%, rgba(160, 210, 255, 0.85));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Shared glass card ────────────────────────────────────── */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 1px 0 var(--glass-highlight) inset,
+    0 8px 32px var(--glass-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 0 var(--glass-highlight) inset,
+    0 16px 48px rgba(0, 0, 0, 0.2);
+}
+
+.cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Performer cards ──────────────────────────────────────── */
+.performer-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px;
+}
+
+.rank {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  min-width: 28px;
+  text-align: center;
+}
+
+/* Circular player portrait */
+.player-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--av-a), var(--av-b));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+}
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Name + last match result on the same row */
+.player-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.player-name {
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Last match: [team badge] score [opp badge] */
+.last-match {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.team-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* Per-team badge colors */
+.team-badge.rc { background: #3b6ff5; }
+.team-badge.nu { background: #27ae60; }
+.team-badge.er { background: #8e44ad; }
+.team-badge.ls { background: #00aacc; }
+.team-badge.wr { background: #e67e22; }
+.team-badge.hh { background: #16a085; }
+.team-badge.sw { background: #c0392b; }
+.team-badge.iv { background: #7f8c8d; }
+
+.match-score {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 0.03em;
+}
+
+.player-team {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.team-record {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 400;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ── Match cards ──────────────────────────────────────────── */
+.match-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+}
+
+.match-time {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  min-width: 70px;
+}
+
+.match-teams {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.team {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.vs {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.match-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+}
+
+.match-badge.live {
+  background: rgba(255, 60, 60, 0.2);
+  border: 1px solid rgba(255, 60, 60, 0.45);
+  color: var(--live-color);
+  box-shadow: 0 0 12px rgba(255, 60, 60, 0.2);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.match-badge.upcoming {
+  background: rgba(120, 180, 255, 0.12);
+  border: 1px solid rgba(120, 180, 255, 0.3);
+  color: var(--accent);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.55; }
+}
+
+/* ── Standings ────────────────────────────────────────────── */
+.standings-card {
+  padding: 8px 0;
+  overflow: hidden;
+}
+
+.standings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.standings-table th {
+  padding: 12px 20px;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.standings-table td {
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.standings-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.standings-table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.standings-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.standings-table .top-three td:first-child {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.standings-table td:nth-child(3),
+.standings-table td:nth-child(4),
+.standings-table td:nth-child(5) {
+  color: var(--text-secondary);
+}
+
+.standings-table td:nth-child(6) {
+  font-weight: 700;
+}
+
+/* ── Floating liquid glass navbar ─────────────────────────── */
+.navbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  width: fit-content;
+  margin: 28px auto 0;
+
+  /* Liquid glass shell */
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(40px) saturate(200%) brightness(1.1);
+  -webkit-backdrop-filter: blur(40px) saturate(200%) brightness(1.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 100px;
+
+  /* Glass depth: top specular highlight + soft glow below */
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 -1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 12px 48px rgba(0, 0, 0, 0.35),
+    0 2px 8px rgba(0, 0, 0, 0.2),
+    0 0 0 0.5px rgba(255, 255, 255, 0.15);
+
+  /* Prevent layout shift while JS measures */
+  white-space: nowrap;
+}
+
+/* The sliding liquid indicator */
+.nav-indicator {
+  position: absolute;
+  top: 6px;
+  height: calc(100% - 12px);
+  border-radius: 100px;
+  pointer-events: none;
+
+  /* Frosted pill — slightly lighter than the shell */
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 4px 16px rgba(0, 0, 0, 0.15);
+
+  /* Width & left transition handled separately for the stretch effect */
+  transition:
+    left  0.38s cubic-bezier(0.34, 1.4, 0.64, 1),
+    width 0.38s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* Stretching state set by JS */
+.nav-indicator.stretching-right {
+  transition:
+    left  0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    width 0.18s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.nav-indicator.stretching-left {
+  transition:
+    left  0.18s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    width 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Nav buttons */
+.nav-item {
+  position: relative;
+  z-index: 1;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 10px 20px;
+  border-radius: 100px;
+  transition: color 0.25s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-item:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.nav-item.active {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 620px) {
+  .navbar {
+    width: calc(100% - 32px);
+    justify-content: space-around;
+  }
+
+  .nav-item {
+    font-size: 0.78rem;
+    padding: 9px 14px;
+    flex: 1;
+    text-align: center;
+  }
+
+  .content {
+    padding: 32px 16px 48px;
+  }
+
+  .match-card {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .standings-table th,
+  .standings-table td {
+    padding: 10px 12px;
+  }
+}
